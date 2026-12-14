@@ -1,8 +1,11 @@
+"""Абстрактные модели для приложений проекта."""
+
 from django.db import models
 
 
-# Модель можно вынести в приложение Core либо оставить в приложении Blog.
 class PublishedAndCreatedAt(models.Model):
+    """Общая модель с признаком публикации и датой создания."""
+
     is_published = models.BooleanField(
         'Опубликовано',
         default=True,
@@ -11,5 +14,7 @@ class PublishedAndCreatedAt(models.Model):
     created_at = models.DateTimeField('Добавлено', auto_now_add=True,)
 
     class Meta:
+        """Настройки абстрактной модели и сортировки."""
+
         abstract = True
-        ordering = ('created_at', )
+        ordering = ('created_at',)
