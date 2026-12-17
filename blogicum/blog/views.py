@@ -62,7 +62,9 @@ def post_detail(request, post_id):
 def category_posts(request, category_slug):
     """Отображает опубликованные посты выбранной категории."""
     category = get_object_or_404(
-        Category, slug=category_slug, is_published=True
+        Category,
+        slug=category_slug,
+        is_published=True
     )
     post_list = filtered_select_posts(category.posts)
     paginator = Paginator(post_list, POSTS_BY_PAGE)
